@@ -253,7 +253,7 @@ def run_d3_agent(
             [sys.executable, "-I", str(validated_path.resolve())],
             cwd=project_root,
             env=env,
-            timeout=timeout_seconds,
+            timeout_seconds=timeout_seconds,
         )
     except subprocess.TimeoutExpired:
         return {
