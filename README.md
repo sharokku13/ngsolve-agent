@@ -1,4 +1,4 @@
-# NGSolve Agent — status, related work and positioning
+# NGSolve Agent - status, related work and positioning
 
 Draft for the meeting in the week of 16 November 2026.
 
