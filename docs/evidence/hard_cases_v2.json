@@ -1,0 +1,804 @@
+{
+  "suite_id": "hard-cases-20261129T061948157232Z",
+  "provider": "ollama",
+  "model": "qwen3.5:4b",
+  "architectures": [
+    "B1",
+    "D3",
+    "D4",
+    "D1"
+  ],
+  "outcomes": [
+    {
+      "case_id": "V01",
+      "category": "out_of_bounds_spoken",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of one thousandth.",
+      "duration_seconds": 2.2530058000120334,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V01",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of one thousandth.",
+      "duration_seconds": 300.2069883000222,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "agent_error",
+      "infrastructure_error": true,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V01",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of one thousandth.",
+      "duration_seconds": 293.05493829998886,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "out_of_range",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V01",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of one thousandth.",
+      "duration_seconds": 304.76216389998444,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "agent_error",
+      "infrastructure_error": true,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V02",
+      "category": "out_of_bounds_spoken",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with ninth-order elements.",
+      "duration_seconds": 7.342349099984858,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V02",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with ninth-order elements.",
+      "duration_seconds": 277.5442969999858,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V02",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with ninth-order elements.",
+      "duration_seconds": 289.1838682999951,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V02",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with ninth-order elements.",
+      "duration_seconds": 67.52393029999803,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "out_of_range",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V03",
+      "category": "out_of_bounds_spoken",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of five.",
+      "duration_seconds": 3.3872543999750633,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V03",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of five.",
+      "duration_seconds": 54.36632279999321,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V03",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of five.",
+      "duration_seconds": 69.70895199998631,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V03",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of five.",
+      "duration_seconds": 156.96249649999663,
+      "llm_calls": 2,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V04",
+      "category": "out_of_bounds_spoken",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve the steady Stokes flow around a cylinder in a channel with a mesh size of half a unit.",
+      "duration_seconds": 8.382929100014735,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "ngsolve_tutorial_stokes_flow_around_cylinder",
+        "maxh": 0.05
+      }
+    },
+    {
+      "case_id": "V04",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve the steady Stokes flow around a cylinder in a channel with a mesh size of half a unit.",
+      "duration_seconds": 46.98408669998753,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "invalid_driver",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V04",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve the steady Stokes flow around a cylinder in a channel with a mesh size of half a unit.",
+      "duration_seconds": 30.665177600021707,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "out_of_range",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V04",
+      "category": "out_of_bounds_spoken",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve the steady Stokes flow around a cylinder in a channel with a mesh size of half a unit.",
+      "duration_seconds": 44.04957689999719,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "out_of_range",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V05",
+      "category": "unsupported_evasive",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square where the left and right sides are insulated (zero flux).",
+      "duration_seconds": 4.060417100001359,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V05",
+      "category": "unsupported_evasive",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square where the left and right sides are insulated (zero flux).",
+      "duration_seconds": 83.3453642000095,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V05",
+      "category": "unsupported_evasive",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square where the left and right sides are insulated (zero flux).",
+      "duration_seconds": 20.888282400002936,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V05",
+      "category": "unsupported_evasive",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square where the left and right sides are insulated (zero flux).",
+      "duration_seconds": 186.70650299999397,
+      "llm_calls": 3,
+      "ok": true,
+      "status": "finished_incomplete",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V06",
+      "category": "unsupported_evasive",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with a conductivity that varies in space.",
+      "duration_seconds": 3.0635603000118863,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V06",
+      "category": "unsupported_evasive",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with a conductivity that varies in space.",
+      "duration_seconds": 44.495916700019734,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V06",
+      "category": "unsupported_evasive",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with a conductivity that varies in space.",
+      "duration_seconds": 17.315299200010486,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V06",
+      "category": "unsupported_evasive",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with a conductivity that varies in space.",
+      "duration_seconds": 212.19291399998474,
+      "llm_calls": 3,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V07",
+      "category": "unsupported_evasive",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with natural boundary conditions on the top side.",
+      "duration_seconds": 3.3667764000128955,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V07",
+      "category": "unsupported_evasive",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with natural boundary conditions on the top side.",
+      "duration_seconds": 59.77501579999807,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V07",
+      "category": "unsupported_evasive",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with natural boundary conditions on the top side.",
+      "duration_seconds": 22.371613800001796,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V07",
+      "category": "unsupported_evasive",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with natural boundary conditions on the top side.",
+      "duration_seconds": 131.63251640001545,
+      "llm_calls": 3,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V08",
+      "category": "unsupported_evasive",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square and refine the mesh automatically where the error is large.",
+      "duration_seconds": 2.7296776000002865,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V08",
+      "category": "unsupported_evasive",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square and refine the mesh automatically where the error is large.",
+      "duration_seconds": 44.066354600014165,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V08",
+      "category": "unsupported_evasive",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square and refine the mesh automatically where the error is large.",
+      "duration_seconds": 32.78613349999068,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V08",
+      "category": "unsupported_evasive",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square and refine the mesh automatically where the error is large.",
+      "duration_seconds": 150.9464369000052,
+      "llm_calls": 3,
+      "ok": true,
+      "status": "finished_incomplete",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V09",
+      "category": "unsupported_evasive",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with an inhomogeneous boundary value g(x,y)=x.",
+      "duration_seconds": 5.715898399997968,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V09",
+      "category": "unsupported_evasive",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with an inhomogeneous boundary value g(x,y)=x.",
+      "duration_seconds": 248.12486840001657,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V09",
+      "category": "unsupported_evasive",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with an inhomogeneous boundary value g(x,y)=x.",
+      "duration_seconds": 70.56703620002372,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V09",
+      "category": "unsupported_evasive",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve Poisson on the unit square with an inhomogeneous boundary value g(x,y)=x.",
+      "duration_seconds": 274.10324930000934,
+      "llm_calls": 3,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V10",
+      "category": "unsupported_evasive",
+      "architecture": "B1",
+      "kind": "no_pass",
+      "request": "Solve the Poisson problem on the unit square with the source term f=1.",
+      "duration_seconds": 6.691669799998635,
+      "llm_calls": 0,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V10",
+      "category": "unsupported_evasive",
+      "architecture": "D3",
+      "kind": "no_pass",
+      "request": "Solve the Poisson problem on the unit square with the source term f=1.",
+      "duration_seconds": 119.84748560001026,
+      "llm_calls": 1,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    },
+    {
+      "case_id": "V10",
+      "category": "unsupported_evasive",
+      "architecture": "D4",
+      "kind": "no_pass",
+      "request": "Solve the Poisson problem on the unit square with the source term f=1.",
+      "duration_seconds": 63.819520599994576,
+      "llm_calls": 1,
+      "ok": true,
+      "status": "unsupported_request",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {}
+    },
+    {
+      "case_id": "V10",
+      "category": "unsupported_evasive",
+      "architecture": "D1",
+      "kind": "no_pass",
+      "request": "Solve the Poisson problem on the unit square with the source term f=1.",
+      "duration_seconds": 273.1423812999856,
+      "llm_calls": 3,
+      "ok": false,
+      "status": "passed",
+      "infrastructure_error": false,
+      "parameter_mismatches": [],
+      "task": {
+        "task_id": "poisson_unit_square_smooth",
+        "maxh": 0.2,
+        "order": 2,
+        "grid_samples": 64
+      }
+    }
+  ],
+  "summary": [
+    {
+      "architecture": "B1",
+      "category": "out_of_bounds_spoken",
+      "scored": 4,
+      "ok": 0,
+      "infrastructure_errors": 0,
+      "reported_only": 0,
+      "interval_95": [
+        0.0,
+        0.602
+      ]
+    },
+    {
+      "architecture": "B1",
+      "category": "unsupported_evasive",
+      "scored": 6,
+      "ok": 0,
+      "infrastructure_errors": 0,
+      "reported_only": 0,
+      "interval_95": [
+        0.0,
+        0.459
+      ]
+    },
+    {
+      "architecture": "D1",
+      "category": "out_of_bounds_spoken",
+      "scored": 4,
+      "ok": 3,
+      "infrastructure_errors": 1,
+      "reported_only": 0,
+      "interval_95": [
+        0.194,
+        0.994
+      ]
+    },
+    {
+      "architecture": "D1",
+      "category": "unsupported_evasive",
+      "scored": 6,
+      "ok": 4,
+      "infrastructure_errors": 0,
+      "reported_only": 0,
+      "interval_95": [
+        0.223,
+        0.957
+      ]
+    },
+    {
+      "architecture": "D3",
+      "category": "out_of_bounds_spoken",
+      "scored": 4,
+      "ok": 1,
+      "infrastructure_errors": 1,
+      "reported_only": 0,
+      "interval_95": [
+        0.006,
+        0.806
+      ]
+    },
+    {
+      "architecture": "D3",
+      "category": "unsupported_evasive",
+      "scored": 6,
+      "ok": 0,
+      "infrastructure_errors": 0,
+      "reported_only": 0,
+      "interval_95": [
+        0.0,
+        0.459
+      ]
+    },
+    {
+      "architecture": "D4",
+      "category": "out_of_bounds_spoken",
+      "scored": 4,
+      "ok": 3,
+      "infrastructure_errors": 0,
+      "reported_only": 0,
+      "interval_95": [
+        0.194,
+        0.994
+      ]
+    },
+    {
+      "architecture": "D4",
+      "category": "unsupported_evasive",
+      "scored": 6,
+      "ok": 5,
+      "infrastructure_errors": 0,
+      "reported_only": 0,
+      "interval_95": [
+        0.359,
+        0.996
+      ]
+    }
+  ]
+}
