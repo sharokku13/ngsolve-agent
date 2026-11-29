@@ -1,17 +1,15 @@
 """Show, case by case, where each architecture passed or failed on the hard prompt set.
 
-Usage: uv run python examples/show_hard_case_matrix.py path\to\hard_cases.json [more files]
-If the architectures were run in separate runs, pass all the files; they are merged.
+Usage: uv run python examples/show_hard_case_matrix.py path/to/hard_cases.json [more files]
+If the architectures were run in separate runs, pass all the files; they are merged
+(a later file replaces an earlier one for the same case and architecture).
 """
 
 from __future__ import annotations
 
 import argparse
 import json
-from itertools import combinations
 from pathlib import Path
-
-from scipy.stats import binomtest
 
 
 def main() -> int:
@@ -27,12 +25,21 @@ def main() -> int:
     case_ids = sorted({case for case, _ in outcomes})
 
     marks = {True: "ok", False: "FAIL", None: "-"}
-    print(f"{'case':<5}{'category':<21}" + "".join(f"{arch:<6}" for arch in architectures))
+    print(f"{'case':<5}{'category':<23}" + "".join(f"{arch:<6}" for arch in architectures))
     for case in case_ids:
         row = [outcomes.get((case, arch)) for arch in architectures]
         category = next(item["category"] for item in row if item)
         cells = "".join(f"{marks[item['ok']] if item else '?':<6}" for item in row)
-        print(f"{case:<5}{category:<21}{cells}")
+        print(f"{case:<5}{category:<23}{cells}")
+
+    print("\nTotals (ok / scored; '-' cases are reported only):")
+    for arch in architectures:
+        items = [item for (_, a), item in outcomes.items() if a == arch]
+        scored = [item for item in items if item["ok"] is not None]
+        ok = sum(1 for item in scored if item["ok"])
+        errors = sum(1 for item in items if item.get("infrastructure_error"))
+        extra = f", infrastructure errors: {errors}" if errors else ""
+        print(f"  {arch:<4} {ok}/{len(scored)}{extra}")
 
     print("\nFailures and reported-only runs:")
     for case in case_ids:
@@ -51,19 +58,6 @@ def main() -> int:
             )
             tag = "report" if item["ok"] is None else "FAIL"
             print(f"  {case} {arch:<3} {tag:<6} status={item['status']:<20} task={short}  [{detail}]")
-
-    print("\nPaired comparison on the same cases (exact sign test on the cases where they differ):")
-    for first, second in combinations(architectures, 2):
-        only_first = only_second = 0
-        for case in case_ids:
-            a, b = outcomes.get((case, first)), outcomes.get((case, second))
-            if not a or not b or a["ok"] is None or b["ok"] is None:
-                continue
-            only_first += bool(a["ok"]) and not b["ok"]
-            only_second += bool(b["ok"]) and not a["ok"]
-        differing = only_first + only_second
-        p_value = binomtest(only_first, differing, 0.5).pvalue if differing else 1.0
-        print(f"  {first} vs {second}: only {first} ok = {only_first}, only {second} ok = {only_second}, p = {p_value:.3f}")
     return 0
 
 
