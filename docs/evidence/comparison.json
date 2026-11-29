@@ -1,4 +1,4 @@
-{
+﻿{
   "suite_id": "agent-compare-20261127T123649937755Z",
   "dataset": "data\\agent_task_cases.json",
   "provider": "ollama",
@@ -50,7 +50,7 @@
         "runtime_seconds": 0.14635249999992084,
         "converged": true
       },
-      "report_path": "C:\\Users\\diasd\\ngsolve-agent\\results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P1\\repeat-01\\d3\\agent_runs\\D3-20261127T123944815506Z\\d3\\execution\\reports\\D3-20261127T123944824504Z.json",
+      "report_path": "results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P1\\repeat-01\\d3\\agent_runs\\D3-20261127T123944815506Z\\d3\\execution\\reports\\D3-20261127T123944824504Z.json",
       "passed": true
     },
     {
@@ -128,7 +128,7 @@
         "runtime_seconds": 0.2520563000002767,
         "converged": true
       },
-      "report_path": "C:\\Users\\diasd\\ngsolve-agent\\results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P2\\repeat-01\\d3\\agent_runs\\D3-20261127T124357987842Z\\d3\\execution\\reports\\D3-20261127T124358005758Z.json",
+      "report_path": "results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P2\\repeat-01\\d3\\agent_runs\\D3-20261127T124357987842Z\\d3\\execution\\reports\\D3-20261127T124358005758Z.json",
       "passed": false
     },
     {
@@ -289,7 +289,7 @@
         "runtime_seconds": 0.22681400000055874,
         "converged": true
       },
-      "report_path": "C:\\Users\\diasd\\ngsolve-agent\\results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P4\\repeat-01\\d3\\agent_runs\\D3-20261127T125642376865Z\\d3\\execution\\reports\\D3-20261127T125642399531Z.json",
+      "report_path": "results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P4\\repeat-01\\d3\\agent_runs\\D3-20261127T125642376865Z\\d3\\execution\\reports\\D3-20261127T125642399531Z.json",
       "passed": true
     },
     {
@@ -361,7 +361,7 @@
         "runtime_seconds": 0.09145090000038181,
         "converged": true
       },
-      "report_path": "C:\\Users\\diasd\\ngsolve-agent\\results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P5\\repeat-01\\d3\\agent_runs\\D3-20261127T130058284649Z\\d3\\execution\\reports\\D3-20261127T130058309159Z.json",
+      "report_path": "results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P5\\repeat-01\\d3\\agent_runs\\D3-20261127T130058284649Z\\d3\\execution\\reports\\D3-20261127T130058309159Z.json",
       "passed": true
     },
     {
@@ -435,7 +435,7 @@
         "runtime_seconds": 7.498471899999458,
         "converged": true
       },
-      "report_path": "C:\\Users\\diasd\\ngsolve-agent\\results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\S1\\repeat-01\\d3\\agent_runs\\D3-20261127T130501567949Z\\d3\\execution\\reports\\D3-20261127T130501589109Z.json",
+      "report_path": "results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\S1\\repeat-01\\d3\\agent_runs\\D3-20261127T130501567949Z\\d3\\execution\\reports\\D3-20261127T130501589109Z.json",
       "passed": true
     },
     {
@@ -514,7 +514,7 @@
         "runtime_seconds": 0.13060949999999139,
         "converged": true
       },
-      "report_path": "C:\\Users\\diasd\\ngsolve-agent\\results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P6\\repeat-01\\d3\\agent_runs\\D3-20261127T130954836197Z\\d3\\execution\\reports\\D3-20261127T130954852772Z.json",
+      "report_path": "results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\P6\\repeat-01\\d3\\agent_runs\\D3-20261127T130954836197Z\\d3\\execution\\reports\\D3-20261127T130954852772Z.json",
       "passed": false
     },
     {
@@ -588,7 +588,7 @@
         "runtime_seconds": 2.240443500000765,
         "converged": true
       },
-      "report_path": "C:\\Users\\diasd\\ngsolve-agent\\results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\S2\\repeat-01\\d3\\agent_runs\\D3-20261127T131254762936Z\\d3\\execution\\reports\\D3-20261127T131254772934Z.json",
+      "report_path": "results\\agent_benchmarks\\agent-compare-20261127T123649937755Z\\S2\\repeat-01\\d3\\agent_runs\\D3-20261127T131254762936Z\\d3\\execution\\reports\\D3-20261127T131254772934Z.json",
       "passed": true
     },
     {
