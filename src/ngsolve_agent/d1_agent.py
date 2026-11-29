@@ -45,6 +45,16 @@ TOOL_CONTRACTS: list[dict[str, Any]] = [
         "description": "End the interaction after reviewing the current tool results.",
         "arguments": {},
     },
+    {
+        "name": "unsupported",
+        "description": (
+            "Refuse the request. Use it when the request needs another problem than the "
+            "allowlisted tasks (other boundary conditions, coefficients, geometry, equations) "
+            "or states a value outside the allowed ranges. Never change a requested value "
+            "to make it fit."
+        ),
+        "arguments": {"reason": "short explanation"},
+    },
 ]
 
 
@@ -74,6 +84,17 @@ class TaskSolver(Protocol):
     ) -> tuple[MetricsSpec, Path]: ...
 
 
+_RANGE_ERROR_TYPES = {"greater_than", "greater_than_equal", "less_than", "less_than_equal"}
+
+
+def _is_range_error(exc: Exception) -> bool:
+    """True when a typed task was rejected only because a number is outside its range."""
+
+    return isinstance(exc, ValidationError) and any(
+        error["type"] in _RANGE_ERROR_TYPES for error in exc.errors()
+    )
+
+
 def run_d1_agent(
     request: str,
     select_tool: ToolSelector,
@@ -98,6 +119,10 @@ def run_d1_agent(
         "run_solver": lambda _arguments: _run_solver(state, output_dir, solver),
         "evaluate": lambda _arguments: _evaluate(state, output_dir),
         "finish": lambda _arguments: _finish(state),
+        "unsupported": lambda arguments: {
+            "status": "unsupported_request",
+            "unsupported_reason": str(arguments.get("reason", ""))[:300],
+        },
     }
 
     for step in range(1, max_steps + 1):
@@ -120,6 +145,18 @@ def run_d1_agent(
             try:
                 result = handler(decision.arguments)
             except (NgException, OSError, ValueError, ArithmeticError, RuntimeError) as exc:
+                if _is_range_error(exc):
+                    state["status"] = "out_of_range"
+                    state["last_error"] = f"{type(exc).__name__}: {exc}"
+                    state["trace"].append(
+                        {
+                            "step": step,
+                            "tool": decision.tool,
+                            "arguments": decision.arguments,
+                            "result": {"error": state["last_error"]},
+                        }
+                    )
+                    break
                 result = {"error": f"{type(exc).__name__}: {exc}"}
 
         state.update({key: value for key, value in result.items() if key != "error"})
@@ -135,7 +172,7 @@ def run_d1_agent(
                 "result": result,
             }
         )
-        if state.get("status") in {"passed", "finished_incomplete"}:
+        if state.get("status") in {"passed", "finished_incomplete", "unsupported_request"}:
             break
     else:
         state["status"] = "max_steps_reached"

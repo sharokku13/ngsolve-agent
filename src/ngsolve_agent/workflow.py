@@ -45,6 +45,17 @@ class D4State(TypedDict, total=False):
     trace: list[dict[str, Any]]
 
 
+_RANGE_ERROR_TYPES = {"greater_than", "greater_than_equal", "less_than", "less_than_equal"}
+
+
+def _is_range_error(exc: Exception) -> bool:
+    """True when a typed task was rejected only because a number is outside its range."""
+
+    return isinstance(exc, ValidationError) and any(
+        error["type"] in _RANGE_ERROR_TYPES for error in exc.errors()
+    )
+
+
 def build_d4_workflow(
     interpret_task: TaskInterpreter,
     output_dir: Path,
@@ -92,7 +103,7 @@ def build_d4_workflow(
             task = parse_task(state["candidate"])
         except (ValidationError, ValueError) as exc:
             return {
-                "status": "invalid_task",
+                "status": "out_of_range" if _is_range_error(exc) else "invalid_task",
                 "errors": [*state.get("errors", []), str(exc)],
                 "trace": [
                     *state.get("trace", []),
@@ -192,7 +203,7 @@ def build_d4_workflow(
     def after_validation(state: D4State) -> str:
         if state.get("status") == "validated":
             return "solve"
-        if state.get("status") == "unsupported_request":
+        if state.get("status") in {"unsupported_request", "out_of_range"}:
             return END
         if state.get("attempt", 0) < max_attempts:
             return "interpret"

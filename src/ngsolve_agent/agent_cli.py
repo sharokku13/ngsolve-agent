@@ -24,6 +24,18 @@ _UNSUPPORTED_PROBLEM_MARKERS = (
     "helmholtz",
     "heat equation",
     "wave equation",
+    "neumann",
+    "robin",
+    "mixed boundary",
+    "mixed dirichlet",
+    "variable coefficient",
+    "varying coefficient",
+    "spatially varying",
+    "adaptive",
+    "nonlinear",
+    "time dependent",
+    "transient",
+    "anisotropic",
 )
 
 
@@ -48,6 +60,30 @@ def _classify_request(request: str) -> str | None:
     return None
 
 
+def _refusal_reason(request: str, task_id: str | None) -> str | None:
+    """Refuse explicit numbers outside the supported range before any model call."""
+
+    if task_id is None:
+        return None
+    from pydantic import ValidationError
+
+    from .regex_baseline import parse_request
+    from .schemas import parse_task
+
+    try:
+        parse_task(parse_request(request, task_id))
+    except ValidationError as exc:
+        problems = "; ".join(
+            f"{'.'.join(str(part) for part in error['loc'])}: {error['msg']}"
+            for error in exc.errors()
+        )
+        return (
+            f"The request states a value outside the supported range ({problems}). "
+            "No model call or numerical solve was made."
+        )
+    return None
+
+
 def run_agent(
     architecture: str,
     request: str,
@@ -63,11 +99,12 @@ def run_agent(
     agent_dir.mkdir(parents=True, exist_ok=True)
 
     expected_task_id = _classify_request(request)
-    if expected_task_id is None:
+    refusal_reason = _refusal_reason(request, expected_task_id)
+    if expected_task_id is None or refusal_reason is not None:
         status = "unsupported_request"
         result = {
             "status": status,
-            "reason": (
+            "reason": refusal_reason or (
                 "This agent supports only explicitly requested unit-square Poisson "
                 "or tutorial Stokes-cylinder problems. No model call or numerical "
                 "solve was made."

@@ -160,7 +160,7 @@ def make_task_interpreter(client: JsonChatClient):
             "Hood P2/P1 elements; optional keys maxh (0.025..0.2, default 0.05), "
             "Copy explicit mesh settings. Evaluator thresholds are fixed and cannot "
             "be changed by the task. "
-            "If the request asks for anything else, return JSON {\"unsupported\": true}."
+            "Never change a value that the request states. If the request needs other boundary conditions, coefficients, geometry or equations, or states a value outside the allowed ranges, answer with the unsupported JSON object described next. If the request asks for anything else, return JSON {\"unsupported\": true}."
         )
         user = json.dumps(
             {"request": request, "previous_errors": previous_errors}, ensure_ascii=False
@@ -184,7 +184,10 @@ def make_tool_selector(client: JsonChatClient):
             "their documented defaults apply. "
             "Use set_task first; then run_solver; then evaluate; call finish only "
             "after status=passed. If a tool result contains an error, choose a valid "
-            "recovery action. Do not claim a solve is correct before evaluate passes."
+            "recovery action, but never change a value that the user requested. If the request "
+            "needs another problem, other boundary conditions, coefficients, geometry or "
+            "equations, or states a value outside the allowed ranges, call the unsupported "
+            "tool instead. Do not claim a solve is correct before evaluate passes."
         )
         user = json.dumps(
             {"request": request, "state": state, "available_tools": tools},

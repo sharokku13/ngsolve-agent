@@ -203,21 +203,36 @@ def run_d3_agent(
         },
         "driver_contract": (
             f"Generate only two Python statements: `from {_DRIVER_API_MODULE} import run` "
-            "and a call like `run(task_id='poisson_unit_square_smooth', maxh=0.1, "
-            "order=3)`. Pass every setting as its own named argument; never nest them "
+            "and a call of the form `run(task_id='<expected_task_id>', maxh=<number from the request>)`. "
+            "Include only parameters whose value the request states or clearly implies; omit "
+            "every other parameter so its default applies, and never invent or reuse a value "
+            "that is not in the request. "
+            "Pass every setting as its own named argument; never nest them "
             "in a `parameter` or `parameters` dictionary. Use literal strings/numbers only, "
             "the exact expected_task_id, and copy every explicit supported parameter. "
             "Do not add imports, variables, comments with instructions, functions, "
             "filesystem access, shell commands, or other executable statements. "
-            "Return JSON with the single key driver_code containing the Python source."
+            "Return JSON with the single key driver_code containing the Python source. "
+            "If the request needs a different problem than the allowed tasks (other boundary "
+            "conditions, coefficients, geometry or equations) or states a value outside the "
+            "allowed ranges, return JSON with the single key unsupported set to true instead, "
+            "and never change a requested value."
         ),
     }
     system = (
         "Generate a minimal Python main driver for exactly one allowlisted NGSolve task. "
         "The caller will validate and rebuild your source before execution. Do not write "
-        "solver implementations. Return only a JSON object with driver_code."
+        "solver implementations. Return only a JSON object with either driver_code or "
+        "unsupported set to true."
     )
     response = client.complete(system=system, user=json.dumps(prompt, ensure_ascii=False))
+    if response.get("unsupported") is True:
+        return {
+            "status": "unsupported_request",
+            "reason": "the model declined the request as outside the supported tasks",
+            "run_id": run_id,
+            "llm_calls": len(client.calls),
+        }
     source = response.get("driver_code")
     if not isinstance(source, str):
         return {

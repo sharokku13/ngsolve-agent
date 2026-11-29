@@ -40,7 +40,7 @@ def test_d4_runs_valid_task_through_solver_and_evaluator(tmp_path: Path) -> None
 def test_d4_recovers_once_from_invalid_typed_parameters(tmp_path: Path) -> None:
     responses = iter(
         [
-            {"maxh": 2.0, "order": 2},
+            {"maxh": 0.2, "order": 2, "unknown_field": 1},
             {"maxh": 0.2, "order": 2},
         ]
     )

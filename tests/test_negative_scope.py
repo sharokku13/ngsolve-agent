@@ -41,11 +41,6 @@ def test_scope_check_routes_supported_spellings(prompt: str, expected: str) -> N
     assert _classify_request(prompt) == expected
 
 
-@pytest.mark.xfail(
-    reason="Known gap: the keyword filter accepts these, but the solver would silently "
-    "solve the fixed Dirichlet problem instead of the one that was asked for.",
-    strict=False,
-)
 @pytest.mark.parametrize(
     "prompt",
     [
