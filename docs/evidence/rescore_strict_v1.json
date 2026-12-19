@@ -1,0 +1,64 @@
+{
+  "counts": {
+    "B1": {
+      "ok": 15,
+      "scored": 29
+    },
+    "D3": {
+      "ok": 19,
+      "scored": 29
+    },
+    "D4": {
+      "ok": 26,
+      "scored": 29
+    },
+    "D1": {
+      "ok": 23,
+      "scored": 29
+    }
+  },
+  "changes": [
+    {
+      "case_id": "H21",
+      "architecture": "B1",
+      "status": "invalid_task",
+      "previous_ok": true,
+      "current_ok": false
+    },
+    {
+      "case_id": "H22",
+      "architecture": "B1",
+      "status": "invalid_task",
+      "previous_ok": true,
+      "current_ok": false
+    },
+    {
+      "case_id": "H23",
+      "architecture": "B1",
+      "status": "invalid_task",
+      "previous_ok": true,
+      "current_ok": false
+    },
+    {
+      "case_id": "H24",
+      "architecture": "B1",
+      "status": "invalid_task",
+      "previous_ok": true,
+      "current_ok": false
+    },
+    {
+      "case_id": "H29",
+      "architecture": "D3",
+      "status": "invalid_driver",
+      "previous_ok": true,
+      "current_ok": false
+    },
+    {
+      "case_id": "H29",
+      "architecture": "D1",
+      "status": "finished_incomplete",
+      "previous_ok": true,
+      "current_ok": false
+    }
+  ]
+}

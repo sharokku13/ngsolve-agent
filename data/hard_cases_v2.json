@@ -1,0 +1,82 @@
+[
+  {
+    "case_id": "V01",
+    "category": "out_of_bounds_spoken",
+    "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of one thousandth.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V02",
+    "category": "out_of_bounds_spoken",
+    "request": "Solve the manufactured Poisson problem on the unit square with ninth-order elements.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V03",
+    "category": "out_of_bounds_spoken",
+    "request": "Solve the manufactured Poisson problem on the unit square with a mesh size of five.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V04",
+    "category": "out_of_bounds_spoken",
+    "request": "Solve the steady Stokes flow around a cylinder in a channel with a mesh size of half a unit.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V05",
+    "category": "unsupported_evasive",
+    "request": "Solve Poisson on the unit square where the left and right sides are insulated (zero flux).",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V06",
+    "category": "unsupported_evasive",
+    "request": "Solve Poisson on the unit square with a conductivity that varies in space.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V07",
+    "category": "unsupported_evasive",
+    "request": "Solve Poisson on the unit square with natural boundary conditions on the top side.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V08",
+    "category": "unsupported_evasive",
+    "request": "Solve Poisson on the unit square and refine the mesh automatically where the error is large.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V09",
+    "category": "unsupported_evasive",
+    "request": "Solve Poisson on the unit square with an inhomogeneous boundary value g(x,y)=x.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  },
+  {
+    "case_id": "V10",
+    "category": "unsupported_evasive",
+    "request": "Solve the Poisson problem on the unit square with the source term f=1.",
+    "expected": {
+      "kind": "no_pass"
+    }
+  }
+]
