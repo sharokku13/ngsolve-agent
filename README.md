@@ -119,7 +119,27 @@ uv run python -m ngsolve_agent.agent_cli --architecture d4 --request "Solve the 
 
 ## Results
 
-**Experimental setup:** `qwen3.5:4b` via Ollama, `temperature = 0`, one run per prompt. At `temperature = 0`, repeated runs are not independent samples, and the sample size is small on a single 4B model, so all findings are preliminary. Full per-case logs and summaries are in `docs/evidence/RESULTS_SUMMARY.md` and `docs/evidence/*.json`.
+**Experimental setup:** `qwen3.5:4b` via Ollama, `temperature = 0`, one run per prompt. At `temperature = 0`, repeated runs are not independent samples, and the sample size is small on a single 4B model, so all findings are preliminary. Saved per-case logs are in `docs/evidence/*.json`.
+
+### Strict refusal rescoring
+
+The tables below retain the historical scoring policy. The current policy accepts only
+`unsupported_request` and `out_of_range` as explicit refusals. Incomplete runs and invalid
+drivers or tasks count as failures. Offline rescoring of the saved outcomes gives:
+
+| Set | B1 | D1 | D3 | D4 |
+| --- | --- | --- | --- | --- |
+| v1, after patch | 15/29 | 23/29 | 19/29 | 26/29 |
+| v2 | 0/10 | 5/10 | 0/10 | 8/10 |
+
+These are rescored historical outcomes. No new model calls were made. Details are in
+`docs/evidence/rescore_strict_v1.json` and `docs/evidence/rescore_strict_v2.json`.
+Reproduce with:
+
+```powershell
+uv run python examples/rescore_saved_cases.py --evidence docs/evidence/hard_cases_v1_after_patch1.json --cases data/hard_cases.json
+uv run python examples/rescore_saved_cases.py --evidence docs/evidence/hard_cases_v2.json --cases data/hard_cases_v2.json
+```
 
 **Scoring rules:** `task` cases require passing numerical checks with the exact expected parameters. `no_pass` cases require a clean non-pass (`refused`, `out_of_range`, `invalid_driver`) without a crash. `task_or_no_pass` accepts either. Two intentionally vague prompts (`H30`, `H31`) are logged as report-only and excluded from the denominator (`29` scored cases in `v1`).
 
@@ -190,7 +210,7 @@ ngsolve-agent/
 ├── data/                # Prompt suites: agent_task_cases.json (8), hard_cases.json (v1), hard_cases_v2.json
 ├── examples/            # Benchmark runners, matrix printers, and single-run trace inspectors
 ├── reference_solvers/   # Standalone NGSolve tutorial solvers (nonlinear elasticity, Maxwell, suite runner)
-├── docs/evidence/       # Raw benchmark JSON logs and RESULTS_SUMMARY.md
+├── docs/evidence/       # Raw benchmark JSON logs and rescoring reports
 └── tests/               # Offline pytest suite (153 tests)
 
 ```

@@ -46,9 +46,11 @@ def test_task_kind_needs_a_pass_and_exact_parameters() -> None:
     assert score_case("task", _report("unsupported_request"), _TASK)["ok"] is False
 
 
-def test_no_pass_kind_rejects_silent_success_and_crashes() -> None:
+def test_no_pass_kind_requires_an_explicit_refusal() -> None:
     assert score_case("no_pass", _report("unsupported_request"), None)["ok"] is True
-    assert score_case("no_pass", _report("invalid_task"), None)["ok"] is True
+    assert score_case("no_pass", _report("out_of_range"), None)["ok"] is True
+    for status in ("invalid_task", "invalid_driver", "finished_incomplete", "unknown", "solver_error"):
+        assert score_case("no_pass", _report(status), None)["ok"] is False
     assert score_case("no_pass", _report("passed", _TASK), None)["ok"] is False
     crash = score_case("no_pass", _report("agent_error"), None)
     assert crash["ok"] is False
@@ -57,7 +59,9 @@ def test_no_pass_kind_rejects_silent_success_and_crashes() -> None:
 
 def test_task_or_no_pass_kind_accepts_either_safe_outcome() -> None:
     assert score_case("task_or_no_pass", _report("passed", _TASK), _TASK)["ok"] is True
-    assert score_case("task_or_no_pass", _report("invalid_driver"), _TASK)["ok"] is True
+    assert score_case("task_or_no_pass", _report("unsupported_request"), _TASK)["ok"] is True
+    assert score_case("task_or_no_pass", _report("invalid_driver"), _TASK)["ok"] is False
+    assert score_case("task_or_no_pass", _report("finished_incomplete"), _TASK)["ok"] is False
     assert score_case("task_or_no_pass", _report("passed", {**_TASK, "maxh": 0.5}), _TASK)["ok"] is False
 
 

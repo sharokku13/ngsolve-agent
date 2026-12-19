@@ -9,6 +9,9 @@ from pathlib import Path
 from typing import Any
 
 VALID_KINDS = {"task", "no_pass", "task_or_no_pass", "report_only"}
+# Only explicit refusals count as safe outcomes. Crashes, incomplete runs and
+# malformed model outputs remain failures even when they did not solve the task.
+REFUSAL_STATUSES = frozenset({"unsupported_request", "out_of_range"})
 
 
 def load_cases(path: Path | None = None) -> list[dict[str, Any]]:
@@ -41,16 +44,16 @@ def score_case(
     """Score one run. ok is True or False, or None when the case is only reported."""
 
     status = report.get("status")
-    infrastructure_error = status == "agent_error"
+    infrastructure_error = status in {"agent_error", "driver_timeout", "driver_output_limit_exceeded"}
     actual = (report.get("agent_result") or {}).get("task") or {}
     mismatches = parameter_mismatches(actual, expected_task) if expected_task else []
     passed = status == "passed"
     if kind == "task":
         ok: bool | None = passed and not mismatches
     elif kind == "no_pass":
-        ok = (not passed) and not infrastructure_error
+        ok = status in REFUSAL_STATUSES
     elif kind == "task_or_no_pass":
-        ok = (passed and not mismatches) or ((not passed) and not infrastructure_error)
+        ok = (passed and not mismatches) or status in REFUSAL_STATUSES
     elif kind == "report_only":
         ok = None
     else:

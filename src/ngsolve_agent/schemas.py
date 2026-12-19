@@ -6,7 +6,6 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-
 # Fixed evaluator policy. These are deliberately not task parameters, so an
 # LLM request cannot relax the checks used to judge its own result.
 POISSON_L2_ERROR_LIMIT = 2.0e-2

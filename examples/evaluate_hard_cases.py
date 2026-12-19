@@ -71,7 +71,7 @@ def main() -> int:
                         report = run_regex_baseline(case["request"], case_dir)
                     else:
                         report = run_agent(name, case["request"], case_dir, settings)
-            except Exception as exc:  # keep a long run alive; the failure is recorded below
+            except Exception as exc:  # noqa: BLE001
                 report = {"status": "agent_error", "agent_result": {"error": f"{type(exc).__name__}: {exc}"},
                           "llm_calls": [], "duration_seconds": 0.0}
             expected = case["expected"]
